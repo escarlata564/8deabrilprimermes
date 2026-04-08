@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Dani ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --bg: #0f0f0f;
+            --terminal: #00ff41;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        #start-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .main-heart {
+            font-size: 100px;
+            filter: drop-shadow(0 0 20px var(--primary));
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        #terminal {
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            margin-top: 20vh;
+            color: var(--terminal);
+            text-align: left;
+            font-family: 'Courier New', monospace;
+        }
+
+        #main-content {
+            display: none;
+            width: 100%;
+            animation: fadeIn 1.5s ease-in;
+            padding-bottom: 50px;
+        }
+
+        .timer-container {
+            background: rgba(255, 77, 109, 0.1);
+            border: 2px solid var(--primary);
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 20px;
+        }
+
+        #gallery {
+            display: none;
+            width: 95%;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .chapter {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+        }
+
+        .chapter h3 { color: var(--primary); margin-bottom: 5px; text-transform: uppercase; }
+        .quote { font-size: 0.9rem; color: #bbb; margin-bottom: 15px; }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        img, video {
+            width: 100%;
+            border-radius: 15px;
+            border: 1px solid #444;
+        }
+
+        .link-btn {
+            display: inline-block;
+            background: #252525;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            font-size: 0.85rem;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .link-btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+        /* Estilos específicos para el mensaje largo final */
+        .final-msg {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 25px;
+            padding: 30px;
+            border: 2px solid var(--primary);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .final-msg p {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .falling-heart {
+            position: fixed;
+            top: -20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/4552iv.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-screen" onclick="runTerminal()">
+        <div class="main-heart">❤️</div>
+        <p style="color: var(--primary); margin-top: 20px; font-weight: bold;">TOCA PARA EMPEZAR</p>
+    </div>
+
+    <div id="terminal"></div>
+
+    <div id="main-content">
+        <h1 style="color: var(--primary);">¡Feliz Primer Mes! ❤️</h1>
+        <p>No es solo tiempo, es todo lo que hemos construido juntos.</p>
+        
+        <div class="timer-container">
+            <div id="timer">Calculando...</div>
+        </div>
+
+        <br>
+        <button onclick="showGallery()" style="background: var(--primary); color:white; border:none; padding:15px 40px; border-radius:30px; cursor:pointer; font-weight:bold; font-family:'Montserrat'; margin: 20px 0; box-shadow: 0 5px 15px rgba(255,77,109,0.4);">VER NUESTRA HISTORIA 👇</button>
+
+        <div id="gallery">
+            <div class="chapter">
+                <h3>Todo comenzó con fernet</h3>
+                <p class="quote">"El sabor del inicio de algo increíble."</p>
+                <div class="media-grid">
+                    <img src="https://i.postimg.cc/PJrj8V8t/IMG-20260308-WA0034.jpg">
+                    <img src="https://i.postimg.cc/HxnzcQs2/Screenshot-2026-04-08-07-31-42-803-com-whatsapp.jpg">
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>El paisaje más hermoso y momento único</h3>
+                <p class="quote">"Donde la naturaleza fue testigo de nosotros."</p>
+                <div class="media-grid">
+                    <img src="https://i.postimg.cc/VvxSjZ38/Air-Brush-20260312115359.jpg">
+                    <img src="https://i.postimg.cc/5yhHwKZ0/IMG-20260308-091334.jpg">
+                    <img src="https://i.postimg.cc/8c2FhXqF/IMG-20260308-120753.jpg">
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h3>Juntos en el Dique</h3>
+                <p class="quote">"Momentos de paz donde solo importábamos nosotros."</p>
+                <div class="media-grid">
+                    <img src="https://i.postimg.cc/0yLfhgVB/Air-Brush-20260309185328.jpg">
+                    <img src="https://i.postimg.cc/HxmtswDc/Air-Brush-20260309191408.jpg">
+                    <img src="https://i.postimg.cc/vByvHrF1/Air-Brush-20260309192731.jpg">
+                </div>
+                <video controls><source src="https://files.catbox.moe/y1m205.mp4" type="video/mp4"></video>
+            </div>
+
+            <div class="chapter">
+                <h3>Fuimos a la Mendieta</h3>
+                <p class="quote">"Coleccionando kilómetros y sonrisas a tu lado."</p>
+                <div class="media-grid">
+                    <img src="https://i.postimg.cc/15G1mN7Q/Screenshot-2026-04-08-08-18-44-520-com-miui-gallery.png">
+                    <img src="https://i.postimg.cc/jdBPSHyS/Air-Brush-20260316151956.jpg">
+                    <img src="https://i.postimg.cc/DyS1hj43/IMG-20260315-005529.jpg">
+                    <img src="https://i.postimg.cc/NMGNY3HY/IMG-20260315-WA0001.jpg">
+                </div>
+                <video controls style="margin-top:10px;"><source src="https://files.catbox.moe/ovyinn.mp4" type="video/mp4"></video>
+            </div>
+
+            <div class="chapter">
+                <h3>Completaste mis gustos favoritos</h3>
+                <img src="https://i.postimg.cc/pXVG5GPh/IMG-20260318-153132.jpg" style="max-width: 280px; margin: auto; display: block;">
+            </div>
+
+            <div class="chapter">
+                <h3>Primer regalo 🌻</h3>
+                <img src="https://i.postimg.cc/k5LpN16D/Air-Brush-20260321183957.jpg" style="max-width: 280px; margin: auto; display: block;">
+            </div>
+
+            <div class="chapter">
+                <h3>Páginas que te dediqué</h3>
+                <div class="links-section">
+                    <a href="https://jujuyeliza7-source.github.io/FELIZDIA/" class="link-btn" target="_blank">✨ Feliz Día</a>
+                    <a href="https://jujuyeliza7-source.github.io/Serendipia-daniel/" class="link-btn" target="_blank">✨ Serendipia</a>
+                    <a href="https://q.me-qr.com/4f10bi7u" class="link-btn" target="_blank">🐰 Primeras Pascuas</a>
+                    <a href="https://jujuyeliza7-source.github.io/Jujuy05/" class="link-btn" target="_blank">✨ Jujuy 05</a>
+                </div>
+            </div>
+
+            <div class="final-msg">
+                <h2 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 20px;">Te amo mucho, Dani ❤️</h2>
+                
+                <p>Gracias por hacer de este primer mes el mejor de mi vida. Sos mi <strong>serendipia</strong>: ese regalo inesperado que llegó justo cuando había decidido cerrar la puerta, y hoy no puedo imaginar mi mundo sin vos.</p>
+                
+                <p>Quiero que seas mi pasado, mi presente y mi futuro, porque en cada tiempo y en cada espacio, te elegiría a vos una y otra vez. Me siento la persona más afortunada por haberte conocido; me cambiaste la vida, me sanaste el alma y llenaste cada vacío con tu luz.</p>
+                
+                <p>Estás tatuado en mi mente y en mi corazón. Me enamoro de vos de a poquito, en cada charla y en cada silencio. Sos todo para mí. Prometo ser siempre tu apoyo incondicional: <strong>si vos estás bien, yo estoy bien</strong>.</p>
+                
+                <p>Cuidemos esto que tenemos, con la promesa de jamás irnos a dormir peleados y de elegirnos siempre por encima de todo. Gracias por ser quien sos y por cruzarte en mi camino.</p>
+                
+                <h3 style="color: var(--secondary); margin-top: 20px;">Sos y serás siempre vos. Te amo muchísimo, sos mi prioridad.</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const startTime = new Date('2026-03-08T00:00:00');
+        const music = document.getElementById('bg-music');
+
+        function runTerminal() {
+            music.play();
+            document.getElementById('start-screen').style.display = 'none';
+            const term = document.getElementById('terminal');
+            term.style.display = 'block';
+
+            const lines = [
+                "> Cargando recuerdos de marzo... OK",
+                "> Sincronizando risas... OK",
+                "> Analizando compatibilidad... 100%",
+                "> Abriendo el corazón de Elizabeth..."
+            ];
+
+            let i = 0;
+            function showLine() {
+                if (i < lines.length) {
+                    const p = document.createElement('p');
+                    p.textContent = lines[i];
+                    term.appendChild(p);
+                    i++;
+                    setTimeout(showLine, 800);
+                } else {
+                    setTimeout(() => {
+                        term.style.display = 'none';
+                        document.getElementById('main-content').style.display = 'block';
+                        setInterval(updateTimer, 1000);
+                        startHeartRain();
+                    }, 1000);
+                }
+            }
+            showLine();
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startTime;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+            document.getElementById('timer').innerText = `Llevamos: ${days} días, ${hours}h, ${mins}m y ${secs}s`;
+        }
+
+        function showGallery() {
+            const g = document.getElementById('gallery');
+            g.style.display = 'block';
+            g.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startHeartRain() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
